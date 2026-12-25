@@ -26,7 +26,7 @@ async function download(url: string, onProgress: (text: string) => void, attempt
       if (done) break;
       chunks.push(value);
       got += value.length;
-      onProgress(`Downloading… ${(got / 1048576).toFixed(1)} MB`);
+      onProgress(`Loading pages… ${(got / 1048576).toFixed(1)} MB`);
     }
     return new Blob(chunks).arrayBuffer();
   } catch (e) {
