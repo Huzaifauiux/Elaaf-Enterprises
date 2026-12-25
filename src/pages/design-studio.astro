@@ -1,0 +1,14 @@
+---
+import Site from "@/layouts/Site.astro";
+import { DesignStudio } from "@/components/studio/design-studio";
+import { site } from "@/data/site";
+---
+<Site title="3D Design Studio" description={`Design a team kit in 3D and send it to ${site.name} for a quote.`}>
+  <div class="container-x pb-10 pt-4 lg:pb-20 lg:pt-8">
+    <header class="lg:mb-6">
+      <p class="eyebrow hidden text-accent lg:block">Design Studio</p>
+      <h1 class="font-display sr-only lg:not-sr-only lg:mt-2 lg:block lg:text-5xl">Design yours in 3D</h1>
+    </header>
+    <DesignStudio client:load products={[]} whatsapp={site.whatsapp} responseTime="" />
+  </div>
+</Site>

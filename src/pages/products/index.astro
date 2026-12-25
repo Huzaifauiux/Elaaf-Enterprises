@@ -1,0 +1,10 @@
+---
+import Site from "@/layouts/Site.astro";
+import PageHero from "@/components/PageHero.astro";
+import Categories from "@/components/Categories.astro";
+import { site } from "@/data/site";
+---
+<Site title="Products" description={`Custom products made by ${site.name} in Sialkot, Pakistan.`}>
+  <PageHero eyebrow={`Product lines / ${site.name}`} title="Made to your design." intro="Every product is made to order with your colours, logos, sizes and labels." />
+  <section class="py-16 lg:py-24"><div class="container-x"><Categories /></div></section>
+</Site>

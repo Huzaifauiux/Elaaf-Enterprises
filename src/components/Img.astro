@@ -1,0 +1,6 @@
+---
+import { u, has } from "@/data/url";
+const { src, fallback, fill, priority, sizes, class: cls, ...rest } = Astro.props;
+const file = has(src) ? src : (fallback ?? "/sportswear.webp");
+---
+<img src={u(file)} sizes={sizes} loading={priority ? "eager" : "lazy"} decoding="async" class:list={[cls, fill && "absolute inset-0 h-full w-full"]} {...rest} />

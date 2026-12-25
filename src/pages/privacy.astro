@@ -1,0 +1,18 @@
+---
+import Site from "@/layouts/Site.astro";
+import { site } from "@/data/site";
+---
+<Site title="Privacy notice" description={`How ${site.name} handles your data.`}>
+  <div class="container-x py-14">
+    <h1 class="font-display text-[clamp(2.4rem,8vw,4rem)]">Privacy notice</h1>
+    <div class="mt-8 max-w-2xl space-y-4 leading-relaxed text-muted [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-fg">
+      <p><em>Draft: please review before publishing.</em></p>
+      <h2>Enquiries</h2>
+      <p>This website has no accounts, analytics or advertising cookies. The enquiry forms open WhatsApp or your email app with your details filled in; we receive them only if you send the message. We use them to reply, quote and fulfil orders, and we never sell them.</p>
+      <h2>Other services</h2>
+      <p>The company that hosts this website may keep standard server logs. WhatsApp and your email provider handle messages under their own policies.</p>
+      <h2>Your rights</h2>
+      <p>To see, correct or delete the details you sent us, email {site.email}.</p>
+    </div>
+  </div>
+</Site>

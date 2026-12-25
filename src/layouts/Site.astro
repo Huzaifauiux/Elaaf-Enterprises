@@ -1,0 +1,89 @@
+---
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import "@fontsource-variable/inter";
+import "@fontsource/exo-2/800.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@/styles/globals.css";
+import { site, categories } from "@/data/site";
+import { u } from "@/data/url";
+import { graph } from "@/data/seo";
+import HeaderBar from "@/components/site/HeaderBar";
+import Effects from "@/components/site/Effects";
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const dock = !/\/(quote|contact|design-studio|catalogues)\/?$/.test(Astro.url.pathname);
+const fullTitle = `${title} · ${site.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const columns = [
+  { title: "Company", links: [["About us", "/about/"], ["Contact", "/contact/"], ["Privacy", "/privacy/"], ["Terms", "/terms/"]] },
+  { title: "Products", links: [...categories.map((c) => [c.name, `/products/${c.slug}/`]), ["All products", "/products/"]] },
+  { title: "Services", links: [["Custom orders / OEM", "/oem/"], ["Design Studio", "/design-studio/"], ["Request a quote", "/quote/"], ["Catalogues", "/catalogues/"]] },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0c0e" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={u("/icon.svg")} type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(u("/sportswear.webp"), Astro.site).href} />
+    <script is:inline type="application/ld+json" set:html={graph(Astro.site!, canonical, fullTitle, description)} />
+  </head>
+  <body>
+    <HeaderBar client:load pathname={Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "").replace(/(.)\/$/, "$1")} />
+    <main id="main" class="min-h-[60vh]"><slot /></main>
+    <footer class="on-dark relative overflow-hidden bg-ink text-white">
+      <div class="container-x grid gap-12 py-16 lg:grid-cols-[1.3fr_2fr] lg:py-20">
+        <div>
+          <div class="flex items-center gap-3">
+            <img src={u(site.logo)} alt="" class="h-12 w-auto" />
+            <span>
+              <span class="block text-xl font-extrabold">{site.name}</span>
+              <span class="label block text-[0.6rem] text-white/55">We make to your wishes</span>
+            </span>
+          </div>
+          <p class="mt-5 max-w-sm text-[15px] leading-relaxed text-white/60">{site.description}</p>
+          <ul class="mt-6 space-y-3 text-sm">
+            <li><a href={`https://wa.me/${site.whatsapp}`} class="inline-flex items-center gap-2.5 text-white/80 hover:text-white"><MessageCircle className="h-4 w-4 text-[#25d366]" /> WhatsApp</a></li>
+            <li><a href={`mailto:${site.email}`} class="inline-flex items-center gap-2.5 text-white/80 hover:text-white"><Mail className="h-4 w-4 text-accent" /> {site.email}</a></li>
+            <li><a href={`tel:${site.phone.replace(/\s+/g, "")}`} class="inline-flex items-center gap-2.5 text-white/80 hover:text-white"><Phone className="h-4 w-4 text-accent" /> {site.phone}</a></li>
+            <li class="flex items-start gap-2.5"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" /><span><span class="block text-xs text-white/40">Factory</span><span class="text-white/70">{site.address}</span></span></li>
+          </ul>
+          <p class="mt-6 text-xs text-white/45">We reply to every enquiry within one working day.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-10 sm:grid-cols-3">
+          {columns.map((col) => (
+            <div>
+              <p class="eyebrow text-white/40">{col.title}</p>
+              <ul class="mt-4 space-y-1">
+                {col.links.map(([label, href]) => <li><a href={u(href)} class="inline-flex min-h-9 items-center text-[15px] text-white/70 hover:text-white">{label}</a></li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+      <p class="container-x border-t border-white/10 py-6 text-xs text-white/40 lg:pb-24">© {new Date().getFullYear()} {site.name}. Manufactured in our own factory.</p>
+    </footer>
+    {dock && (
+    <div class="on-dark fixed bottom-5 right-5 z-40 hidden gap-2 rounded-xl border border-white/10 bg-ink/90 p-2 backdrop-blur lg:flex">
+      <a class="btn btn-red" href={u("/quote/")}>Get a quote ↗</a>
+      <a class="btn !text-white" href={`https://wa.me/${site.whatsapp}`}><MessageCircle className="h-4 w-4" /> Chat</a>
+    </div>
+    )}
+    {dock && <div class="h-[calc(64px+env(safe-area-inset-bottom))] bg-ink lg:hidden" aria-hidden="true"></div>}
+    {dock && (
+    <div class="on-dark fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-white/10 bg-ink px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden">
+      <a class="btn btn-red" href={u("/quote/")}>Get a quote</a>
+      <a class="btn !bg-[#1fae4b] !text-white" href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a>
+    </div>
+    )}
+    <Effects client:idle />
+  </body>
+</html>

@@ -1,0 +1,42 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { PathnameContext } from "@/shims/navigation";
+import { MobileMenu, NavLink, ProductsMenu } from "./header-client";
+import { Logo } from "@/components/ui/logo";
+import { site, categories } from "@/data/site";
+import { u } from "@/data/url";
+
+const nav = [
+  { label: "Home", href: "/" },
+  { label: "Products", href: "/products" },
+  { label: "Custom Orders", href: "/oem" },
+  { label: "Design Studio", href: "/design-studio" },
+  { label: "Catalogues", href: "/catalogues" },
+  { label: "About us", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
+const cats = categories.map((c) => ({ slug: c.slug, name: c.name, tagline: c.body, image: `/${c.slug}.webp`, count: 0 }));
+
+export default function HeaderBar({ pathname }: { pathname: string }) {
+  return (
+    <PathnameContext.Provider value={pathname}>
+      <header className="sticky top-0 z-50 px-2 pt-2 sm:px-3 sm:pt-3">
+        <a href="#main" className="sr-only z-50 rounded-md bg-white px-4 py-2 text-ink focus:not-sr-only focus:absolute focus:left-4 focus:top-3">Skip to content</a>
+        <div className="on-dark mx-auto flex h-[calc(var(--header-h)-12px)] max-w-[1400px] items-center gap-3 rounded-xl border border-white/10 bg-ink/95 px-3 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.5)] backdrop-blur sm:px-4">
+          <Link href="/" aria-label={`${site.name} home`} className="shrink-0 text-white"><Logo name={site.name} /></Link>
+          <nav aria-label="Primary" className="mx-auto hidden items-center gap-0.5 lg:flex">
+            <NavLink href="/">Home</NavLink>
+            <ProductsMenu categories={cats} />
+            {nav.slice(2).map((i) => <NavLink key={i.href} href={i.href}>{i.label}</NavLink>)}
+          </nav>
+          <div className="ml-auto flex items-center gap-1 lg:ml-0">
+            <Link href="/quote" className="hidden h-10 items-center gap-1.5 rounded-[var(--radius-control)] bg-accent px-4 text-sm font-semibold text-accent-ink transition-colors hover:bg-accent-hover sm:inline-flex">
+              Request Quote <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </Link>
+            <MobileMenu categories={cats} nav={nav} brandName={site.name} whatsapp={site.whatsapp} email={site.email} phone={site.phone} />
+          </div>
+        </div>
+      </header>
+    </PathnameContext.Provider>
+  );
+}

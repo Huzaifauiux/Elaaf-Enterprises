@@ -1,0 +1,6 @@
+---
+import { u } from "@/data/url";
+import { buttonClass } from "@/components/ui/button";
+const { href, variant, size, class: cls, ...rest } = Astro.props;
+---
+<a href={u(href)} class={buttonClass(variant, size, cls)} {...rest}><slot /></a>

@@ -1,0 +1,462 @@
+---
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, Plus } from "lucide-react";
+import Site from "@/layouts/Site.astro";
+import A from "@/components/A.astro";
+import Img from "@/components/Img.astro";
+import Btn from "@/components/Btn.astro";
+import SectionLabel from "@/components/SectionLabel.astro";
+import { BrandTile } from "@/components/ui/brand-tile";
+import { HeroJersey } from "@/components/three/jersey-stage";
+import { HeroShowcase } from "@/components/three/showcase-stage";
+import { ShippingGlobe } from "@/components/three/globe-stage";
+import { RangeRing } from "@/components/site/range-ring";
+import { FactoryMap } from "@/components/site/factory-map";
+import { formatMoney } from "@/lib/utils";
+import { site, categories as list, faqs } from "@/data/site";
+import { u, has } from "@/data/url";
+
+const MARQUEE = ["Factory direct", "Custom OEM", "Sportswear / Gloves / Footballs", "Worldwide shipping", "Samples before bulk", "Your label or ours"];
+
+const OEM_POINTS = ["Logo & artwork", "Colours & patterns", "Fabrics & specs", "Names & numbers", "Numbered kit bags"];
+
+const WHY = [
+  { title: "Own factory", body: "Your order is made in our own factory in Sialkot — no middlemen between you and production." },
+  { title: "Samples before bulk", body: "First orders start with an approval sample, so colours, fit and branding are signed off before production." },
+  { title: "Everything in writing", body: "Quotes, approvals and order updates are confirmed by email — a clear record for you and for us." },
+  { title: "Worldwide shipping", body: "Packed per order and sent by air, sea or express courier, with tracking shared as soon as it ships." },
+];
+
+const STEPS = [
+  { n: "01", title: "Send your brief", body: "Tell us the product, quantity and branding.", tag: "Quote in writing" },
+  { n: "02", title: "Design & sample", body: "We prepare the artwork and, on first orders, a physical sample for your approval.", tag: "Sample approval" },
+  { n: "03", title: "Production", body: "Printed, cut and stitched in our factory, with quality checks at every stage.", tag: "QC photos shared" },
+  { n: "04", title: "Delivery", body: "Packed per order and shipped to your door, with tracking shared by message.", tag: "Air · sea · courier" },
+];
+
+const SWATCHES = ["#95fa57", "#1f3fe0", "#111214", "#e8b100"];
+
+const NUMBER_WORDS = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
+
+const ORDER_TERMS = { moq: site.moq, sampleCents: site.sample * 100, currency: "USD" };
+const settings = { contact: { addressLine: site.address, city: "", country: "", mapsUrl: "", responseTime: "We reply to every enquiry within one working day." } };
+const categories = list.map((c) => ({ ...c, shortName: c.name, tagline: c.body, image: `/${c.slug}.webp`, imageAlt: c.name }));
+const byCategory = new Map<string, string[]>();
+const estimator: unknown[] = [];
+const topFaqs = faqs.map(([question, answer], id) => ({ id, question, answer }));
+const strip = [
+  { value: "Sialkot", label: "Own factory, Pakistan" },
+  { value: "OEM", label: "Private label" },
+  { value: "Samples", label: "Before bulk orders" },
+  { value: "Worldwide", label: "Air · sea · courier" },
+];
+---
+<Site title={site.tagline} description={site.description}>
+
+
+      {/* ─── Hero ───────────────────────────────────────────────────────── */}
+      <section class="on-dark relative -mt-[calc(var(--header-h)+12px)] overflow-hidden bg-ink pt-[calc(var(--header-h)+12px)]">
+        <div class="grid-lines pointer-events-none absolute inset-0 [mask-image:radial-gradient(70%_60%_at_70%_40%,black,transparent)]" />
+        <div class="container-x relative grid items-center gap-8 pb-10 pt-8 lg:min-h-[640px] lg:grid-cols-[1fr_1.05fr] lg:gap-12 lg:pb-14 lg:pt-12">
+          <div class="animate-rise">
+            <p class="label flex items-center gap-2 text-white/70">
+              <span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden /> Custom sportswear manufacturer · Sialkot
+            </p>
+            <h1 class="font-display mt-6 text-[clamp(3rem,10vw,6.2rem)] lg:text-[clamp(3.4rem,6.3vw,5.6rem)]">
+              Your vision.
+              <span class="block text-accent">Our creation.</span>
+            </h1>
+            <p class="mt-6 max-w-lg text-pretty text-[16px] leading-relaxed text-white/65 sm:text-[17px]">
+              Custom sportswear, casualwear, fitnesswear, workwear, martial arts apparel, gloves and footballs for brands, clubs and teams, made in Sialkot and exported worldwide.
+            </p>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Btn href="/quote" size="lg" data-track="cta_click" data-track-label="Hero: Get a quote">
+                Get a Quote <ArrowUpRight className="h-4 w-4" aria-hidden />
+              </Btn>
+              <Btn href="/products" size="lg" variant="outline-light" data-track="cta_click" data-track-label="Hero: Browse catalog">
+                Browse Catalog <ArrowRight className="h-4 w-4" aria-hidden />
+              </Btn>
+            </div>
+            <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-white/55">
+              {["Factory direct", "Custom OEM", "Samples before bulk"].map((t) => (
+                <li class="inline-flex items-center gap-1.5">
+                  <Check className="h-3.5 w-3.5 text-accent" aria-hidden /> {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Phones see the ball, gloves and kit first: they are the main show. */}
+          <div class="sd-recede relative order-first -mx-2 lg:order-none lg:mx-0">
+            <div class="label hidden items-center justify-between text-white/40 sm:flex">
+              <span>Elaaf / The full range</span>
+              <A href="/design-studio" class="inline-flex items-center gap-1.5 text-white/60 hover:text-accent" data-track="customizer_start" data-track-label="Hero: design yours">
+                Design yours in 3D <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+              </A>
+            </div>
+            <div class="relative">
+              <div class="signal-glow pointer-events-none absolute inset-[10%]" />
+              <HeroShowcase client:load poster="/media/hero/poster.webp" stagePoster="/media/hero/poster.webp" posterAlt="Our product range circling our logo" className="showcase-fade relative mx-auto aspect-[1.08] w-full" />
+            </div>
+          </div>
+        </div>
+
+        {/* Strip */}
+        <div class="container-x relative">
+          <div class="grid grid-cols-2 gap-px border-t border-white/10 lg:grid-cols-[auto_1fr_1fr_1fr_1fr]">
+            <a href="#product-lines" class="label hidden items-center gap-2 py-6 pr-10 text-white/60 hover:text-white lg:flex">
+              <ArrowDown className="h-4 w-4 text-accent" aria-hidden /> Explore the
+              <br /> collection
+            </a>
+            {strip.map((f) => (
+              <div class="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1 py-5 lg:py-6">
+                <span class="text-[clamp(1.4rem,3vw,2rem)] font-semibold tracking-tight">{f.value}</span>
+                <span class="label text-[0.62rem] text-white/45">{f.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="overflow-hidden border-t border-white/10 bg-ink-2">
+          <div class="flex w-max animate-marquee gap-12 py-4">
+            {[...MARQUEE, ...MARQUEE].map((t, i) => (
+              <span class="label flex items-center gap-12 text-white/55">
+                {t} <span class="text-accent" aria-hidden>✱</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 01 Product lines ───────────────────────────────────────────── */}
+      <section id="product-lines" class="py-20 lg:py-28" aria-labelledby="cats">
+        <div class="container-x">
+          <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+            <div>
+              <SectionLabel n="01">Product lines</SectionLabel>
+              <h2 id="cats" class="sd-head font-display mt-5 text-[clamp(2.05rem,8.4vw,4.4rem)]">
+                {categories.length > 1 && categories.length < 10 ? `${NUMBER_WORDS[categories.length]} product lines.` : "Our product lines."}
+                <span class="block text-subtle">One factory standard.</span>
+              </h2>
+            </div>
+            <A href="/products" class="inline-flex items-center gap-8 border-b border-fg pb-2 text-sm font-semibold hover:text-accent">
+              View all products <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </A>
+          </div>
+          <ul class="mt-12 grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {categories.map((c, i) => (
+              <li data-reveal style={{ "--reveal-delay": `${(i % 3) * 70}ms` }}>
+                <A href={`/products/${c.slug}`} class="group block" data-track="category_view" data-category={c.slug}>
+                  <div class="tilt-hover relative aspect-[4/3.3] overflow-hidden rounded-[var(--radius-card)] bg-surface-2">
+                    {c.image ? (
+                      <Img src={c.image} alt={c.imageAlt ?? ""} fill sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 92vw" class="sd-parallax object-cover" />
+                    ) : (
+                      <BrandTile compact className="absolute inset-0" />
+                    )}
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                    <span class="label absolute left-4 top-4 rounded-sm bg-ink/80 px-2 py-1 text-white/80 backdrop-blur">{String(i + 1).padStart(2, "0")}</span>
+                    <h3 class="absolute bottom-4 left-5 text-[clamp(1.6rem,3vw,2.1rem)] font-semibold tracking-tight text-white">{c.name}</h3>
+                  </div>
+                  <p class="mt-4 text-[15px] font-medium">{c.tagline}</p>
+                  <ul class="mt-2 space-y-1 text-[13px] text-muted">
+                    {(byCategory.get(c.slug) ?? []).slice(0, 3).map((n) => (
+                      <li class="flex gap-2">
+                        <span class="text-accent" aria-hidden>
+                          +
+                        </span>
+                        {n}
+                      </li>
+                    ))}
+                  </ul>
+                  <span class="mt-5 flex items-center justify-between border-b hairline pb-2 text-sm font-semibold transition-colors group-hover:border-fg">
+                    Explore {c.shortName ?? c.name} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                  </span>
+                </A>
+              </li>
+            ))}
+          </ul>
+
+          {estimator.length === 0 && (
+            <div id="estimate" class="mt-20 scroll-mt-28 lg:mt-28" data-reveal>
+              <div class="on-dark grid overflow-hidden rounded-[var(--radius-card)] bg-ink text-white lg:grid-cols-[1.1fr_2fr]">
+                <div class="relative p-7 sm:p-10">
+                  <div class="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-accent/25 blur-[90px]" aria-hidden />
+                  <p class="label relative text-accent">Pricing</p>
+                  <h3 class="font-display relative mt-4 text-[clamp(2rem,4.5vw,3rem)] leading-[0.95]">
+                    Priced to your order.
+                    <span class="block text-white/45">Not a price list.</span>
+                  </h3>
+                  <p class="relative mt-4 max-w-sm text-[15px] text-white/60">Tell us the product, quantity and design — we send a written quote for exactly what you need.</p>
+                  <A href="/quote" class="relative mt-7 inline-flex h-12 items-center gap-2 rounded-[var(--radius-control)] bg-accent px-6 font-semibold text-white hover:bg-accent-hover" data-track="cta_click" data-track-label="Pricing: get a quote">
+                    Get my price <ArrowUpRight className="h-4 w-4" aria-hidden />
+                  </A>
+                </div>
+                <dl class="grid border-t border-white/10 sm:grid-cols-3 lg:border-l lg:border-t-0">
+                  {[
+                    { k: "Minimum order", v: `${ORDER_TERMS.moq} pieces`, d: "Per design. Mix sizes, names and numbers within it." },
+                    { k: "Sample", v: formatMoney(ORDER_TERMS.sampleCents, ORDER_TERMS.currency), d: "Check fabric, fit and print before you order in bulk." },
+                    { k: "Bulk price", v: "Custom", d: "The more you order, the better the price per piece." },
+                  ].map((t, i) => (
+                    <div class={`p-7 sm:p-8 ${i > 0 ? "border-t border-white/10 sm:border-l sm:border-t-0" : ""}`}>
+                      <dt class="label text-[0.62rem] text-white/45">{t.k}</dt>
+                      <dd class="font-display mt-3 text-[clamp(2rem,4vw,2.8rem)] leading-none">{t.v}</dd>
+                      <dd class="mt-3 text-sm text-white/55">{t.d}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+          )}
+
+        </div>
+      </section>
+
+      {/* ─── The range, turned in 3D as you scroll ───────────────────────── */}
+      {has("/media/ring-v2/sportswear.webp") && <RangeRing client:load />}
+
+      {/* ─── 02 Custom OEM ──────────────────────────────────────────────── */}
+      <section class="on-dark bg-ink py-20 lg:py-28" aria-labelledby="oem">
+        <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div data-reveal>
+            <p class="label text-white/60">02 / Custom OEM</p>
+            <h2 id="oem" class="sd-head font-display mt-5 text-[clamp(2.05rem,8.4vw,4.4rem)]">
+              Your brand.
+              <span class="block">Your colours.</span>
+              <span class="block text-accent">Our factory.</span>
+            </h2>
+            <p class="mt-6 max-w-md text-[16px] leading-relaxed text-white/60">
+              From the first colourway to the final stitch. Kits, tracksuits, hoodies and uniforms made with your logo, colours, labels and
+              packaging — we stay invisible.
+            </p>
+            <ul class="mt-7 grid max-w-md grid-cols-2 gap-x-6 gap-y-3 text-sm text-white/80">
+              {OEM_POINTS.map((t) => (
+                <li class="flex items-center gap-2">
+                  <Plus className="h-3.5 w-3.5 text-accent" aria-hidden /> {t}
+                </li>
+              ))}
+            </ul>
+            <A href="/oem" class="mt-9 inline-flex items-center gap-8 border-b border-white pb-2 text-sm font-semibold hover:text-accent" data-track="oem_cta">
+              Custom Orders <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </A>
+          </div>
+
+          {/* A div, not a link: the 3D kit can be dragged to spin without navigating. */}
+          <div class="sd-zoom group relative rounded-lg border border-white/10 bg-ink-2 transition-colors hover:border-white/25">
+            <div class="label flex items-center justify-between border-b border-white/10 px-5 py-4 text-white/50">
+              OEM / Design studio
+              <span class="flex items-center gap-2 text-[0.6rem] text-white/45">
+                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" aria-hidden /> Live 3D
+              </span>
+            </div>
+            <div class="grid-lines relative aspect-[16/11] cursor-grab overflow-hidden active:cursor-grabbing">
+              <div class="pointer-events-none absolute left-1/2 top-1/2 h-3/4 w-3/4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/15 blur-3xl" aria-hidden />
+              <HeroJersey client:visible poster={has("/media/hero/jersey-poster-v2.webp") ? "/media/hero/jersey-poster-v2.webp" : "/sportswear.webp"} posterAlt="A football kit being designed in the 3D Design Studio" className="absolute inset-0" />
+              <A
+                href="/design-studio"
+                class="absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-sm bg-accent px-3 py-2 text-xs font-semibold text-white shadow-lg transition-colors hover:bg-accent-hover"
+                data-track="customizer_start"
+                data-track-label="OEM card"
+              >
+                Design your kit <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+              </A>
+            </div>
+            <div class="grid grid-cols-2 gap-5 border-t border-white/10 px-5 py-5">
+              <div>
+                <p class="label text-[0.62rem] text-white/45">01 / Colourway</p>
+                <div class="mt-3 flex gap-2">
+                  {SWATCHES.map((c, i) => (
+                    <span class={`h-6 w-6 rounded-full ring-offset-2 ring-offset-ink-2 ${i === 0 ? "ring-2 ring-white/80" : "ring-1 ring-white/25"}`} style={{ background: c }} aria-hidden />
+                  ))}
+                </div>
+              </div>
+              <div>
+                <p class="label text-[0.62rem] text-white/45">02 / Your branding</p>
+                <p class="label mt-3 border-b border-white/15 pb-2 text-white/70">Your brand</p>
+              </div>
+            </div>
+            <p class="px-5 pb-5 text-xs text-white/45">
+              <A href="/design-studio" class="font-semibold text-white hover:text-accent">Open the Design Studio</A>: pick colours and patterns, add names and numbers, and send the design with your quote.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 03 Why choose us ───────────────────────────────────────────── */}
+      <section class="bg-chalk py-20 lg:py-28" aria-labelledby="why">
+        <div class="container-x">
+          <div class="grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-end" data-reveal>
+            <div>
+              <SectionLabel n="03">Factory direct</SectionLabel>
+              <h2 id="why" class="sd-head font-display mt-5 text-[clamp(2.05rem,8.4vw,4.4rem)]">
+                Behind every order.
+                <span class="block text-subtle">Checked at every step.</span>
+              </h2>
+            </div>
+            <p class="max-w-sm text-[15px] leading-relaxed text-muted">We handle design, sampling, production and shipping — so you can focus on your team or your brand.</p>
+          </div>
+          <div class="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-16">
+            <figure class="sd-zoom relative aspect-[10/7] overflow-hidden rounded-[var(--radius-card)] bg-ink">
+              <Img src="/media/catalog/v3/custom-goalkeeper-gloves-1.webp" fallback="/gloves.webp" alt="Product made in our factory" fill sizes="(min-width:1024px) 45vw, 92vw" class="object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent" />
+              <figcaption class="absolute bottom-5 left-6 text-white">
+                <span class="label text-white/60">Product detail / goalkeeper gloves</span>
+                <span class="mt-1 block text-xl font-semibold tracking-tight">Quality is in the details.</span>
+              </figcaption>
+            </figure>
+            <div data-reveal>
+              <p class="label text-subtle">Why choose us</p>
+              <div class="mt-5 border-t hairline">
+                {WHY.map((w, i) => (
+                  <details class="group border-b hairline" open={i === 0}>
+                    <summary class="flex min-h-16 cursor-pointer list-none items-center gap-4 py-4 [&::-webkit-details-marker]:hidden">
+                      <span class="label text-[0.62rem] text-subtle">{String(i + 1).padStart(2, "0")}</span>
+                      <span class="flex-1 text-xl font-medium tracking-tight">{w.title}</span>
+                      <Plus className="h-5 w-5 transition-transform group-open:rotate-45" aria-hidden />
+                    </summary>
+                    <p class="pb-5 pl-9 pr-8 text-[15px] leading-relaxed text-muted">{w.body}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* From order to your door */}
+          <div class="mt-24 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+            <h2 class="text-[clamp(1.8rem,4vw,2.6rem)] font-medium tracking-tight">
+              From order <span class="text-subtle">to your door.</span>
+            </h2>
+            <A href="/quote" class="inline-flex items-center gap-8 border-b border-fg pb-2 text-sm font-semibold hover:text-accent">
+              Start your order <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </A>
+          </div>
+          <ol class="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            {STEPS.map((s, i) => (
+              <li class="border-t border-fg/30 pt-6" data-reveal style={{ "--reveal-delay": `${i * 70}ms` }}>
+                <div class="flex items-start justify-between">
+                  <span class="text-5xl font-light tracking-tight">{s.n}</span>
+                  <ArrowRight className="h-5 w-5 text-subtle" aria-hidden />
+                </div>
+                <h3 class="mt-6 text-[17px] font-semibold">{s.title}</h3>
+                <p class="mt-2 text-[14px] leading-relaxed text-muted">{s.body}</p>
+                <span class="label mt-5 inline-block border border-fg/25 px-2 py-1 text-[0.6rem] text-fg/80">{s.tag}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ─── 05 Global shipping ─────────────────────────────────────────── */}
+      <section class="on-dark relative overflow-hidden border-t border-white/10 bg-ink py-20 lg:py-28" aria-labelledby="global">
+        <div class="container-x grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
+          <div data-reveal>
+            <p class="label text-white/60">04 / Global shipping</p>
+            <h2 id="global" class="sd-head font-display mt-5 max-w-3xl text-[clamp(2.05rem,8.4vw,4.4rem)]">
+              Made in Sialkot.
+              <span class="block">Shipped worldwide.</span>
+            </h2>
+            <p class="mt-6 max-w-md text-[16px] leading-relaxed text-white/60">
+              Our factory handles packing, export paperwork and shipping — by sea, air or express courier, door to door. Customers in the USA,
+              the UK, Europe, the Gulf and beyond receive their kits straight from Sialkot.
+            </p>
+            <ul class="mt-8 grid max-w-md grid-cols-2 gap-x-6 gap-y-3">
+              {["USA", "United Kingdom", "Europe", "Gulf & Middle East"].map((r) => (
+                <li class="flex items-center gap-2.5 border-b border-white/10 pb-3 text-sm">
+                  <span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden /> {r}
+                </li>
+              ))}
+            </ul>
+            <p class="mt-3 text-xs text-white/40">And more — ask us about shipping to your country.</p>
+          </div>
+          <div class="relative" data-reveal>
+            <ShippingGlobe client:visible
+              origin={{ name: "Sialkot", lat: 32.49, lon: 74.53 }}
+              destinations={[
+                { name: "New York", lat: 40.71, lon: -74.0 },
+                { name: "Los Angeles", lat: 34.05, lon: -118.24 },
+                { name: "London", lat: 51.5, lon: -0.13 },
+                { name: "Berlin", lat: 52.52, lon: 13.4 },
+                { name: "Dubai", lat: 25.2, lon: 55.27 },
+              ]}
+              className="mx-auto w-full max-w-[560px]"
+            />
+            <p class="label hidden text-center text-[0.6rem] text-white/35 [@media(pointer:fine)]:block">Drag to spin the globe</p>
+          </div>
+        </div>
+        <div class="container-x mt-14">
+          <dl class="grid grid-cols-2 gap-8 border-t border-white/10 pt-8 lg:grid-cols-4">
+            {strip.map((f) => (
+              <div>
+                <dt class="sr-only">{f.label}</dt>
+                <dd class="text-[clamp(2rem,5vw,3.4rem)] font-medium tracking-tight">{f.value}</dd>
+                <dd class="label mt-1 text-[0.62rem] text-white/45">{f.label}</dd>
+              </div>
+            ))}
+          </dl>
+          <div class="mt-12 grid gap-6 lg:grid-cols-[1fr_1.6fr] lg:items-stretch">
+            <div class="flex flex-col justify-between rounded-[var(--radius-card)] border border-white/10 p-6">
+              <div>
+                <p class="label text-accent">Factory & office</p>
+                <p class="mt-3 text-2xl font-semibold tracking-tight">{[settings.contact.addressLine, settings.contact.city, settings.contact.country].filter(Boolean).join(", ") || "Sialkot, Pakistan"}</p>
+                <p class="mt-3 text-sm text-white/55">Our own factory in Sialkot, from where every order ships.</p>
+              </div>
+              <A href="/contact" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline">
+                Contact the factory <ArrowUpRight className="h-4 w-4" aria-hidden />
+              </A>
+            </div>
+            <FactoryMap client:visible
+              address={[settings.contact.addressLine, settings.contact.city, settings.contact.country].filter(Boolean).join(", ") || "Sialkot, Pakistan"}
+              mapsUrl={settings.contact.mapsUrl || undefined}
+              className="min-h-[300px]"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ─── FAQ ────────────────────────────────────────────────────────── */}
+      {topFaqs.length > 0 && (
+        <section class="py-20 lg:py-28" aria-labelledby="faq">
+          <div class="container-x grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+            <div data-reveal>
+              <SectionLabel n="05">Questions</SectionLabel>
+              <h2 id="faq" class="font-display mt-5 text-[clamp(2.2rem,5vw,3.4rem)]">
+                Before you
+                <span class="block text-subtle">place an order.</span>
+              </h2>
+            </div>
+            <div class="border-t hairline" data-reveal>
+              {topFaqs.map((f) => (
+                <details class="group border-b hairline">
+                  <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 text-[17px] font-medium [&::-webkit-details-marker]:hidden">
+                    {f.question}
+                    <Plus className="h-5 w-5 shrink-0 transition-transform group-open:rotate-45" aria-hidden />
+                  </summary>
+                  <p class="pb-5 pr-10 text-[15px] leading-relaxed text-muted">{f.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ─── Final CTA ──────────────────────────────────────────────────── */}
+      <section class="on-dark relative overflow-hidden bg-ink py-20 lg:py-28">
+        <ArrowUpRight className="pointer-events-none absolute -right-6 top-10 hidden h-72 w-72 stroke-[1.2] text-white/[0.06] lg:block" aria-hidden />
+        <div class="container-x relative" data-reveal>
+          <p class="label text-white/60">Ready to start</p>
+          <h2 class="font-display mt-5 text-[clamp(2.8rem,9vw,5.6rem)]">
+            Ready to kit out
+            <span class="block text-accent">your team?</span>
+          </h2>
+          <p class="mt-6 max-w-md text-[16px] leading-relaxed text-white/60">
+            {settings.contact.responseTime || "We reply to every enquiry within one working day."} Tell us what you need — we&apos;ll come back with a
+            written quote.
+          </p>
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+            <Btn href="/quote" size="lg" data-track="cta_click" data-track-label="Final CTA: Get a quote">
+              Get a Quote <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </Btn>
+            <Btn href="/products" size="lg" variant="outline-light" data-track="cta_click" data-track-label="Final CTA: Browse catalog">
+              Browse Catalog <ArrowRight className="h-4 w-4" aria-hidden />
+            </Btn>
+          </div>
+        </div>
+      </section>
+</Site>

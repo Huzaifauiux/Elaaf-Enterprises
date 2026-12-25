@@ -1,0 +1,157 @@
+---
+import { ArrowDown, ArrowUpRight, Box, Brush, Camera, Factory, PenTool, Plus, Ruler, Shirt, Tag } from "lucide-react";
+import Site from "@/layouts/Site.astro";
+import A from "@/components/A.astro";
+import Img from "@/components/Img.astro";
+import Btn from "@/components/Btn.astro";
+import PageHero from "@/components/PageHero.astro";
+import Form from "@/components/Form.astro";
+import { site, faqs } from "@/data/site";
+
+const FEATURES = [
+  { icon: Brush, title: "Custom branding", body: "Your logos, colours and designs on any product in our catalogue — sublimated, printed or embroidered." },
+  { icon: Factory, title: "OEM manufacturing", body: "We make to your specifications and size chart, under your brand." },
+  { icon: PenTool, title: "Your design or ours", body: "Send artwork or a reference sample — or start from our designs and adapt them." },
+  { icon: Camera, title: "Quality, on record", body: "Approval samples before bulk, and QC and packing photos on request." },
+];
+
+const OFFER = [
+  { icon: Shirt, title: "Your patterns", body: "Cut to your size chart, or adapt our patterns to your fit." },
+  { icon: Tag, title: "Your labels & tags", body: "Woven and printed labels, custom neck tape, care labels and hang tags." },
+  { icon: Box, title: "Your packaging", body: "Individual polybags, branded cartons and per-size or per-player packing." },
+  { icon: Ruler, title: "Names & numbers", body: "Per-player names, numbers and sizes printed or stitched to your list." },
+];
+
+const STEPS = [
+  { n: "1", t: "Submit RFQ", b: "Send product, quantity, branding and deadline using the form below. We reply with a written quote." },
+  { n: "2", t: "Sample approval", b: "We make a physical sample. You approve it or ask for changes before anything goes to bulk." },
+  { n: "3", t: "Production", b: "Designed, sublimated, cut and stitched in our own factory, checked against the approved sample." },
+  { n: "4", t: "Delivery", b: "Packed to your instructions and shipped to your door by air, sea or express courier." },
+];
+
+const settings = { facts: { exportMarkets: "" } };
+const oemFaqs = faqs.map(([question, answer], id) => ({ id, question, answer }));
+---
+<Site title="OEM and private label" description={`Your brand, made in the ${site.name} factory in Sialkot.`}>
+
+      <PageHero
+        eyebrow="Custom manufacturing / Elaaf Enterprises"
+        title="OEM & custom branding solutions"
+        intro="Turn any product in our catalogue into your own — from a simple logo to fully custom designs, labels and packaging. Made in our factory, under your brand."
+        meta={[
+          { label: "Low MOQ", value: "Flexible orders" },
+          { label: "OEM / private label", value: "Full branding" },
+          { label: "Samples", value: "Before bulk" },
+          { label: "Exporting", value: settings.facts.exportMarkets || "Worldwide" },
+        ]}
+      >
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <Btn href="#rfq" size="lg" data-track="oem_cta" data-track-label="OEM hero">
+            Request for quotation <ArrowUpRight className="h-4 w-4" aria-hidden />
+          </Btn>
+          <Btn href="#how" size="lg" variant="outline-light">
+            How it works <ArrowDown className="h-4 w-4" aria-hidden />
+          </Btn>
+        </div>
+      </PageHero>
+
+      {/* Feature tiles */}
+      <section class="border-b hairline py-14 lg:py-20">
+        <ul class="container-x grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {FEATURES.map(({ icon: Icon, title, body }, i) => (
+            <li class="border-t border-fg/20 pt-6" data-reveal style={{ "--reveal-delay": `${i * 60}ms` }}>
+              <span class="grid h-11 w-11 place-items-center rounded-md bg-accent/10 text-accent">
+                <Icon className="h-5 w-5" aria-hidden />
+              </span>
+              <h2 class="mt-5 text-[17px] font-semibold">{title}</h2>
+              <p class="mt-2 text-[14px] leading-relaxed text-muted">{body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* How it works */}
+      <section id="how" class="scroll-mt-24 bg-chalk py-16 lg:py-24" aria-labelledby="how-h">
+        <div class="container-x">
+          <h2 id="how-h" class="font-display text-[clamp(2.2rem,5vw,3.4rem)]">
+            How it works
+          </h2>
+          <p class="mt-3 max-w-xl text-muted">A clear process from your first message to delivered goods — every step confirmed in writing.</p>
+          <ol class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {STEPS.map((s, i) => (
+              <li class="border-t border-fg/20 pt-6" data-reveal style={{ "--reveal-delay": `${i * 70}ms` }}>
+                <span class="grid h-9 w-9 place-items-center rounded-sm bg-ink text-sm font-semibold text-white">{s.n}</span>
+                <h3 class="mt-5 text-[17px] font-semibold">{s.t}</h3>
+                <p class="mt-2 text-[14px] leading-relaxed text-muted">{s.b}</p>
+              </li>
+            ))}
+          </ol>
+          <ul class="mt-14 grid gap-x-8 gap-y-5 border-t hairline pt-10 sm:grid-cols-2 lg:grid-cols-4">
+            {OFFER.map(({ icon: Icon, title, body }) => (
+              <li class="flex gap-3">
+                <Icon className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
+                <span>
+                  <span class="block text-[15px] font-semibold">{title}</span>
+                  <span class="mt-1 block text-[13px] leading-relaxed text-muted">{body}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Tech packs */}
+      <section class="pt-16 lg:pt-24" aria-labelledby="techpack-h">
+        <div class="container-x">
+          <div class="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+            <div>
+              <p class="label text-accent">Tech packs</p>
+              <h2 id="techpack-h" class="font-display mt-4 text-[clamp(2.2rem,5vw,3.6rem)] leading-[0.95]">
+                Send your tech pack.
+                <span class="block text-subtle">Or we&apos;ll make one with you.</span>
+              </h2>
+            </div>
+            <p class="max-w-md text-[15px] text-muted">
+              Fabric, collar, cuffs, panels, crest size and position, colourway — everything is written down and approved before production, so the
+              finished kit matches what you signed off.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* RFQ */}
+      <section id="rfq" class="scroll-mt-24 py-16 lg:py-24" aria-labelledby="rfq-h">
+        <div class="container-x max-w-4xl">
+          <h2 id="rfq-h" class="font-display text-[clamp(2.2rem,5vw,3.4rem)]">
+            Request for quotation
+          </h2>
+          <p class="mt-3 text-muted">Complete the form and our team will reply with a written quote.</p>
+          <div class="mt-8 rounded-[var(--radius-card)] bg-surface p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_24px_60px_-34px_rgba(0,0,0,0.3)] sm:p-8">
+            <Form quote />
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      {oemFaqs.length > 0 && (
+        <section class="bg-chalk py-16 lg:py-24" aria-labelledby="oem-faq">
+          <div class="container-x grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+            <h2 id="oem-faq" class="font-display text-[clamp(2.2rem,5vw,3.4rem)]">
+              Frequently asked
+              <span class="block text-subtle">questions.</span>
+            </h2>
+            <div class="border-t hairline">
+              {oemFaqs.map((f) => (
+                <details class="group border-b hairline">
+                  <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 text-[17px] font-medium [&::-webkit-details-marker]:hidden">
+                    {f.question}
+                    <Plus className="h-5 w-5 shrink-0 transition-transform group-open:rotate-45" aria-hidden />
+                  </summary>
+                  <p class="pb-5 pr-10 text-[15px] leading-relaxed text-muted">{f.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+</Site>

@@ -1,0 +1,24 @@
+---
+import Site from "@/layouts/Site.astro";
+import PageHero from "@/components/PageHero.astro";
+import { site, categories } from "@/data/site";
+import { u } from "@/data/url";
+export function getStaticPaths() {
+  return categories.map((c) => ({ params: { slug: c.slug }, props: c }));
+}
+const { slug, name, body } = Astro.props;
+---
+<Site title={name} description={`Custom ${name.toLowerCase()} made to order by ${site.name} in Sialkot.`}>
+  <PageHero eyebrow="Product line" title={name} intro={body} />
+  <section class="py-16 lg:py-24">
+    <div class="container-x grid gap-10 lg:grid-cols-2">
+      <img src={u(`/${slug}.webp`)} alt={name} width="1024" height="614" class="w-full rounded-[var(--radius-card)] bg-white" />
+      <div>
+        <h2 class="text-2xl font-semibold">What you can customise</h2>
+        <ul class="mt-5 border-t hairline">{["Logos and artwork", "Colours and patterns", "Fabrics and specifications", "Names, numbers and sizes", "Labels, tags and packaging"].map((t) => <li class="border-b hairline py-3">{t}</li>)}</ul>
+        <p class="mt-5 text-muted">Minimum {site.moq} pieces per design. One sample costs ${site.sample}.</p>
+        <a class="btn btn-red mt-7" href={u(`/quote/?product=${encodeURIComponent(name)}`)}>Get a quote ↗</a>
+      </div>
+    </div>
+  </section>
+</Site>

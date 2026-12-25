@@ -1,0 +1,23 @@
+---
+import Site from "@/layouts/Site.astro";
+import PageHero from "@/components/PageHero.astro";
+import CatalogueViewer from "@/components/CatalogueViewer";
+import items from "@/data/catalogues.json";
+import { site } from "@/data/site";
+---
+<Site title="Catalogues" description={`View the ${site.name} product catalogues online.`}>
+  <PageHero eyebrow={`Catalogues / ${site.name}`} title="View our catalogues." intro="Browse our ranges online, then ask us for a quote." />
+  <section class="py-12 lg:py-20">
+    <div class="container-x">
+      {items.length ? (
+        <CatalogueViewer client:load items={items} />
+      ) : (
+        <div class="max-w-xl">
+          <h2 class="text-2xl font-semibold">Our catalogue is on request.</h2>
+          <p class="mt-3 text-muted">Send us a message and we'll share it with you.</p>
+          <a class="btn btn-red mt-6" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Please send me your catalogue.")}`}>Ask on WhatsApp</a>
+        </div>
+      )}
+    </div>
+  </section>
+</Site>

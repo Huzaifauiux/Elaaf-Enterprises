@@ -1,0 +1,17 @@
+---
+import Site from "@/layouts/Site.astro";
+import { site } from "@/data/site";
+---
+<Site title="Terms of sale" description={`Terms of sale for ${site.name}.`}>
+  <div class="container-x py-14">
+    <h1 class="font-display text-[clamp(2.4rem,8vw,4rem)]">Terms of sale</h1>
+    <div class="mt-8 max-w-2xl space-y-4 leading-relaxed text-muted [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-fg">
+      <p><em>Draft: please have these reviewed before publishing.</em></p>
+      <h2>Orders and confirmation</h2><p>A contract is formed only when we confirm an order in writing.</p>
+      <h2>Prices and payment</h2><p>Prices are quoted in USD, ex-works, and exclude freight, duties and taxes unless stated. Payment terms are as agreed in your quote.</p>
+      <h2>Custom work and samples</h2><p>Custom work is produced to the specification and approval sample you confirm. Minor variation between a sample and bulk production is normal.</p>
+      <h2>Delivery</h2><p>Production and dispatch dates are given with your order confirmation.</p>
+      <h2>Faults and returns</h2><p>Tell us about any fault within 14 days of delivery with photos, and we will work with you on a repair, replacement or credit. Custom-made goods cannot be returned for change of mind.</p>
+    </div>
+  </div>
+</Site>

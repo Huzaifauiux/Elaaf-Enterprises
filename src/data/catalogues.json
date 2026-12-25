@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Complete Catalogue",
+    "file": "/catalogues/catalogue-1.bin",
+    "locked": true
+  },
+  {
+    "title": "Casualwear Catalogue",
+    "file": "/catalogues/catalogue-2.bin",
+    "locked": true
+  },
+  {
+    "title": "Fitnesswear Catalogue",
+    "file": "/catalogues/catalogue-3.bin",
+    "locked": true
+  },
+  {
+    "title": "Football Catalogue",
+    "file": "/catalogues/catalogue-4.bin",
+    "locked": true
+  },
+  {
+    "title": "Gloves Catalogue",
+    "file": "/catalogues/catalogue-5.bin",
+    "locked": true
+  },
+  {
+    "title": "Martial Arts Catalogue",
+    "file": "/catalogues/catalogue-6.bin",
+    "locked": true
+  },
+  {
+    "title": "Sportswear Catalogue",
+    "file": "/catalogues/catalogue-7.bin",
+    "locked": true
+  },
+  {
+    "title": "Workwear Catalogue",
+    "file": "/catalogues/catalogue-8.bin",
+    "locked": true
+  }
+]

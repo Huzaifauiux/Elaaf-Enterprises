@@ -1,0 +1,161 @@
+---
+import { ArrowDown, ArrowUpRight, Globe2, Handshake, MapPin, PenTool, Scissors, ShieldCheck, Shirt, Sparkles, Wand2 } from "lucide-react";
+import Site from "@/layouts/Site.astro";
+import A from "@/components/A.astro";
+import Img from "@/components/Img.astro";
+import Btn from "@/components/Btn.astro";
+import { site } from "@/data/site";
+
+const VALUES = [
+  { icon: ShieldCheck, title: "Quality first", body: "Every order is checked before dispatch, and we can send QC and packing photos." },
+  { icon: Handshake, title: "Customer partnership", body: "Quotes, approvals and updates are confirmed in writing — clear for you and for us." },
+  { icon: Globe2, title: "Global reach", body: "Packed per order and shipped to your door by air, sea or express courier." },
+  { icon: Wand2, title: "Made to your wishes", body: "Your logos, colours, designs, labels, tags and packaging — on every product we make." },
+];
+
+const CRAFT = [
+  { icon: Shirt, title: "Fabric", body: "Performance fabrics chosen for the sport, the climate and your budget." },
+  { icon: PenTool, title: "Design", body: "Artwork and patterns prepared by our team, or built from your own files." },
+  { icon: Sparkles, title: "Sublimation", body: "Full-colour designs dyed into the fabric, so they never crack or peel." },
+  { icon: Scissors, title: "Stitching", body: "Cut and sewn in our own factory and checked against your approved sample." },
+];
+
+const s = { brand: { name: site.name, description: site.description }, contact: { city: "Sialkot" } };
+const address = site.address;
+const stats = [
+  { value: "2000", label: "Founded" },
+  { value: "Sialkot", label: "Own factory" },
+  { value: "OEM", label: "Private label" },
+  { value: "Samples", label: "Before bulk" },
+];
+---
+<Site title="About us" description={`${site.name} has its own factory in Sialkot, Pakistan.`}>
+
+      {/* Story hero */}
+      <section class="on-dark relative -mt-[calc(var(--header-h)+12px)] overflow-hidden bg-ink pt-[calc(var(--header-h)+12px)]">
+        <div class="container-x grid gap-10 py-14 lg:grid-cols-2 lg:items-center lg:py-20">
+          <div>
+            <p class="label flex items-center gap-2 text-white/60">
+              <span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden /> Our story / {s.brand.name}
+            </p>
+            <h1 class="font-display mt-6 text-[clamp(2.8rem,8vw,5rem)]">
+              Custom sportswear,
+              <span class="block text-accent">made to your wishes.</span>
+            </h1>
+            <p class="mt-6 max-w-lg text-[16px] leading-relaxed text-white/65">{s.brand.description}</p>
+            <div class="mt-8 flex flex-wrap items-center gap-5">
+              <Btn href="/contact" size="lg">
+                Contact us <ArrowUpRight className="h-4 w-4" aria-hidden />
+              </Btn>
+              <a href="#values" class="inline-flex items-center gap-2 border-b border-white/40 pb-1 text-sm font-semibold text-white hover:border-white">
+                Our values <ArrowDown className="h-4 w-4" aria-hidden />
+              </a>
+            </div>
+          </div>
+          <figure class="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] bg-white">
+            <Img src="/media/hero/showroom-poster-v3.webp" fallback="/sportswear.webp" alt="Our product range" fill priority sizes="(min-width:1024px) 50vw, 92vw" class="object-contain p-6" />
+            <figcaption class="label absolute bottom-4 left-4 flex items-center gap-2 rounded-sm bg-ink/85 px-3 py-2 text-white/80 backdrop-blur">
+              <ShieldCheck className="h-4 w-4 text-accent" aria-hidden /> Sialkot · Pakistan
+            </figcaption>
+          </figure>
+        </div>
+        <dl class="container-x grid grid-cols-2 border-t border-white/10 lg:grid-cols-4">
+          {stats.map((st, i) => (
+            <div class="border-white/10 py-6 pr-6 lg:border-l lg:pl-6 lg:first:border-l-0 lg:first:pl-0">
+              <dd class="text-[clamp(1.9rem,4vw,2.8rem)] font-medium tracking-tight">{st.value}</dd>
+              <dt class="label mt-1 text-[0.62rem] text-white/45">
+                {String(i + 1).padStart(2, "0")} · {st.label}
+              </dt>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* Values */}
+      <section id="values" class="scroll-mt-24 py-16 lg:py-24">
+        <div class="container-x">
+          <div class="grid gap-4 lg:grid-cols-[1fr_2fr_1fr] lg:items-end">
+            <p class="label text-accent">Our story</p>
+            <h2 class="font-display text-[clamp(2.4rem,6vw,4rem)] lg:text-center">Our values</h2>
+            <p class="text-sm text-muted lg:text-right">The principles behind every order.</p>
+          </div>
+          <div class="mt-10 grid overflow-hidden rounded-[var(--radius-card)] border hairline lg:grid-cols-2">
+            <div class="relative min-h-[320px] bg-surface-2">
+              <Img src="/media/catalog/v3/striped-match-kit-1.webp" fallback="/fitnesswear.webp" alt="Sportswear made in our factory" fill sizes="(min-width:1024px) 50vw, 100vw" class="object-cover" />
+            </div>
+            <div class="flex flex-col justify-between bg-chalk p-8 lg:p-12">
+              <p class="label text-subtle">01 — Our foundation</p>
+              <p class="mt-6 text-[clamp(1.4rem,2.6vw,2rem)] leading-snug tracking-tight">
+                We make sportswear to your wishes, in our own factory in {s.contact.city || "Sialkot"}.
+              </p>
+              <p class="mt-8 border-t hairline pt-5 text-sm text-muted">
+                <span class="font-semibold text-fg">{s.brand.name}</span> · Your vision, our creation.
+              </p>
+            </div>
+          </div>
+          <ul class="grid border-x border-b hairline sm:grid-cols-2 lg:grid-cols-4">
+            {VALUES.map((v, i) => (
+              <li class="border-t hairline bg-surface p-6 sm:[&:nth-child(even)]:border-l lg:border-l lg:first:border-l-0">
+                <div class="flex items-start justify-between">
+                  <span class="font-mono text-xs text-subtle">{String(i + 1).padStart(2, "0")}</span>
+                  <v.icon class="h-5 w-5 text-accent" aria-hidden />
+                </div>
+                <h3 class="mt-10 text-[17px] font-semibold">{v.title}</h3>
+                <p class="mt-2 text-[14px] leading-relaxed text-muted">{v.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* What we do */}
+      <section class="on-dark bg-ink py-16 lg:py-24">
+        <div class="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+          <div>
+            <p class="label text-accent">How kits are made</p>
+            <h2 class="font-display mt-5 text-[clamp(2.4rem,6vw,4rem)]">
+              From fabric
+              <span class="block text-white/45">to finished kit.</span>
+            </h2>
+            <p class="mt-5 max-w-sm text-white/60">Your order is made in our own factory, checked against your approved sample.</p>
+          </div>
+          <ul class="border-t border-white/10">
+            {CRAFT.map((c, i) => (
+              <li class="flex items-start gap-5 border-b border-white/10 py-6">
+                <span class="font-mono text-xs text-white/40">{String(i + 1).padStart(2, "0")}</span>
+                <c.icon class="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
+                <span>
+                  <span class="block text-lg font-medium">{c.title}</span>
+                  <span class="mt-1 block text-[14px] text-white/55">{c.body}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* HQ */}
+      <section class="py-16 lg:py-24">
+        <div class="container-x grid gap-10 lg:grid-cols-2 lg:items-center">
+          <div>
+            <p class="label text-accent">Headquarters</p>
+            <h2 class="font-display mt-5 text-[clamp(2.4rem,6vw,4rem)]">
+              Based in Sialkot.
+              <span class="block text-subtle">Serving the world.</span>
+            </h2>
+            <p class="mt-5 max-w-md text-muted">
+              Our factory is in Sialkot, Pakistan&apos;s sports-manufacturing city, shipping to customers in the USA, the UK, Europe, the Gulf and beyond.
+            </p>
+            <Btn href="/contact" variant="dark" size="lg" class="mt-8">
+              Contact our team <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </Btn>
+          </div>
+          <div class="on-dark rounded-[var(--radius-card)] bg-ink p-8 text-white">
+            <p class="label text-white/50">Factory & office</p>
+            <p class="mt-4 flex items-start gap-3 text-xl font-medium">
+              <MapPin className="mt-1 h-5 w-5 shrink-0 text-accent" aria-hidden /> {address || "Sialkot, Pakistan"}
+            </p>
+                      </div>
+        </div>
+      </section>
+</Site>

@@ -1,0 +1,25 @@
+---
+const { eyebrow, title, intro, meta } = Astro.props;
+---
+    <header
+      class="on-dark relative -mt-[calc(var(--header-h)+12px)] overflow-hidden bg-ink pt-[calc(var(--header-h)+12px)] text-white"
+    >
+      <div class="container-x relative grid gap-10 py-14 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:py-20">
+        <div>
+          <p class="label text-accent">{eyebrow}</p>
+          <h1 class="font-display mt-5 max-w-4xl text-balance text-[clamp(2.6rem,8vw,4.8rem)]">{title}</h1>
+          {intro && <p class="mt-5 max-w-xl text-pretty text-[16px] leading-relaxed text-white/65">{intro}</p>}
+          <div class="mt-8 empty:hidden"><slot /></div>
+        </div>
+        {meta && meta.length > 0 && (
+          <dl class="grid grid-cols-2 gap-x-8 gap-y-6 border-t border-white/15 pt-6">
+            {meta.map((m) => (
+              <div>
+                <dt class="label text-[0.6rem] text-white/45">{m.label}</dt>
+                <dd class="mt-1.5 text-[15px] font-semibold">{m.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
+    </header>

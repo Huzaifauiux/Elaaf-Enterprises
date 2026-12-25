@@ -1,0 +1,19 @@
+---
+import Site from "@/layouts/Site.astro";
+import PageHero from "@/components/PageHero.astro";
+import Form from "@/components/Form.astro";
+import { site } from "@/data/site";
+---
+<Site title="Request a quote" description={`Request a quote: ${site.name}, Sialkot.`}>
+  <PageHero eyebrow={`Get in touch / ${site.name}`} title="Request a quote." intro="We reply to every enquiry within one working day." />
+  <section class="py-12 lg:py-20">
+    <div class="container-x grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+      <dl class="space-y-6">
+        <div><dt class="label text-subtle">Email</dt><dd class="mt-1 font-semibold"><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        <div><dt class="label text-subtle">WhatsApp and phone</dt><dd class="mt-1 font-semibold"><a href={`https://wa.me/${site.whatsapp}`}>{site.phone}</a></dd></div>
+        <div><dt class="label text-subtle">Factory and office</dt><dd class="mt-1 font-semibold">{site.address}</dd></div>
+      </dl>
+      <div class="rounded-[var(--radius-card)] bg-surface p-5 sm:p-8"><Form quote /></div>
+    </div>
+  </section>
+</Site>

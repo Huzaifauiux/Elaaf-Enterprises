@@ -1,0 +1,34 @@
+---
+import { site } from "@/data/site";
+interface Props { quote?: boolean }
+const { quote } = Astro.props;
+const field = "mt-1.5 w-full rounded-[var(--radius-control)] border hairline bg-white px-3 py-3 text-[16px] text-[#111214]";
+---
+<form id="enquiry" data-email={site.email} data-wa={site.whatsapp} class="grid gap-4 sm:grid-cols-2">
+  <label class="text-sm font-medium">Name<input class={field} name="Name" required autocomplete="name" /></label>
+  <label class="text-sm font-medium">Email<input class={field} name="Email" type="email" required autocomplete="email" /></label>
+  <label class="text-sm font-medium">Company or club<input class={field} name="Company" autocomplete="organization" /></label>
+  <label class="text-sm font-medium">Country<input class={field} name="Country" autocomplete="country-name" /></label>
+  {quote && <label class="text-sm font-medium">Product<input class={field} name="Product" required /></label>}
+  {quote && <label class="text-sm font-medium">Quantity (minimum {site.moq})<input class={field} name="Quantity" type="number" min={site.moq} required /></label>}
+  <label class="text-sm font-medium sm:col-span-2">{quote ? "Branding, colours, sizes and deadline" : "Message"}<textarea class={field} name="Details" rows="5" required></textarea></label>
+  <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row">
+    <button class="btn btn-red" value="whatsapp">Send by WhatsApp</button>
+    <button class="btn border hairline" value="email">Send by email</button>
+  </div>
+  <p class="text-xs text-muted sm:col-span-2">This opens WhatsApp or your email app with your message filled in. Nothing is sent until you press send there.</p>
+</form>
+<script>
+  const form = document.getElementById("enquiry") as HTMLFormElement;
+  const product = new URLSearchParams(location.search).get("product");
+  const input = form.elements.namedItem("Product") as HTMLInputElement | null;
+  if (product && input) input.value = product.slice(0, 80);
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = [...new FormData(form)].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n");
+    const via = (e.submitter as HTMLButtonElement | null)?.value;
+    location.href = via === "email"
+      ? `mailto:${form.dataset.email}?subject=${encodeURIComponent("Website enquiry")}&body=${encodeURIComponent(text)}`
+      : `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`;
+  });
+</script>
