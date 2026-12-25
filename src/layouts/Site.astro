@@ -75,7 +75,7 @@ const columns = [
     {dock && (
     <div class="on-dark fixed bottom-5 right-5 z-40 hidden gap-2 rounded-xl border border-white/10 bg-ink/90 p-2 backdrop-blur lg:flex">
       <a class="btn btn-red" href={u("/quote/")}>Get a quote ↗</a>
-      <a class="btn !text-white" href={`https://wa.me/${site.whatsapp}`}><MessageCircle className="h-4 w-4" /> Chat</a>
+      <a class="btn !text-white" href={`https://wa.me/${site.whatsapp}`}><MessageCircle className="h-4 w-4" /> Chat <span class="h-2 w-2 rounded-full bg-[#25d366] animate-pulse-dot" aria-hidden="true"></span></a>
     </div>
     )}
     {dock && <div class="h-[calc(64px+env(safe-area-inset-bottom))] bg-ink lg:hidden" aria-hidden="true"></div>}
