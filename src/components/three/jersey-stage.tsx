@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { PRESETS, renderJersey, syncCanvasFont, type JerseyDesign } from "@/lib/jersey/design";
 import { cn } from "@/lib/utils";
@@ -17,7 +16,7 @@ const JerseyScene = dynamic(() => import("./jersey-scene"), { ssr: false });
  *   - reduced motion → 3D renders, but no auto-rotate and no sweep animation
  *   - off-screen or hidden tab → render loop paused
  */
-export function HeroJersey({ poster, posterAlt, className }: { poster: string; posterAlt: string; className?: string }) {
+export function HeroJersey({ posterAlt, className }: { poster: string; posterAlt: string; className?: string }) {
   const wrap = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<"poster" | "3d">("poster");
   const [ready, setReady] = useState(false);
@@ -122,16 +121,11 @@ export function HeroJersey({ poster, posterAlt, className }: { poster: string; p
       onPointerUp={() => (drag.current = null)}
       onPointerCancel={() => (drag.current = null)}
     >
-      <Image
-        src={poster}
-        alt={posterAlt}
-        fill
-        sizes="(min-width: 1024px) 40vw, 90vw"
-        className={cn(
-          "object-contain transition-opacity duration-700",
-          mode === "3d" && ready ? "opacity-0" : "opacity-100",
-        )}
-      />
+      {!(mode === "3d" && ready) && (
+        <p className="absolute inset-0 grid place-items-center text-sm text-white/45" role="img" aria-label={posterAlt}>
+          3D kit preview
+        </p>
+      )}
       {mode === "3d" && canvases && (
         <div className={cn("absolute inset-0 transition-opacity duration-700", ready ? "opacity-100" : "opacity-0")}>
           <JerseyScene
