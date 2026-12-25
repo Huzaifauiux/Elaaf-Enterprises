@@ -11,8 +11,33 @@ async function decrypt(data: ArrayBuffer, password: string) {
   return crypto.subtle.decrypt({ name: "AES-GCM", iv: data.slice(16, 28) }, key, data.slice(28));
 }
 
+type Source = { url: string } | { data: ArrayBuffer };
+
+/** Downloads a whole file, reporting progress. Tries a second time if the connection drops. */
+async function download(url: string, onProgress: (text: string) => void, attempt = 1): Promise<ArrayBuffer> {
+  try {
+    const res = await fetch(url);
+    if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);
+    const reader = res.body.getReader();
+    const chunks: Uint8Array<ArrayBuffer>[] = [];
+    let got = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      got += value.length;
+      onProgress(`Downloading… ${(got / 1048576).toFixed(1)} MB`);
+    }
+    return new Blob(chunks).arrayBuffer();
+  } catch (e) {
+    if (attempt >= 2) throw e;
+    onProgress("Connection problem, trying again…");
+    return download(url, onProgress, attempt + 1);
+  }
+}
+
 /** Draws each page as a picture: no PDF toolbar, so no download or print button. */
-function Pages({ data }: { data: ArrayBuffer }) {
+function Pages({ source }: { source: Source }) {
   const box = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState("Loading pages…");
   useEffect(() => {
@@ -21,7 +46,9 @@ function Pages({ data }: { data: ArrayBuffer }) {
     (async () => {
       const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
       pdfjs.GlobalWorkerOptions.workerSrc = (await import("pdfjs-dist/legacy/build/pdf.worker.min.mjs?url")).default;
-      const task = pdfjs.getDocument({ data: new Uint8Array(data.slice(0)) });
+      // From a URL, only the parts needed for the pages on screen are fetched.
+      const task = pdfjs.getDocument("url" in source ? { url: source.url, disableAutoFetch: true, disableStream: true, rangeChunkSize: 262144 } : { data: new Uint8Array(source.data.slice(0)) });
+      cleanup = () => task.destroy();
       const pdf = await task.promise;
       const el = box.current;
       if (stopped || !el) return;
@@ -62,7 +89,7 @@ function Pages({ data }: { data: ArrayBuffer }) {
       stopped = true;
       cleanup();
     };
-  }, [data]);
+  }, [source]);
   return (
     <div className="no-print select-none" onContextMenu={(e) => e.preventDefault()}>
       <p className="text-sm text-muted" role="status">{status}</p>
@@ -73,7 +100,7 @@ function Pages({ data }: { data: ArrayBuffer }) {
 
 export default function CatalogueViewer({ items }: { items: Item[] }) {
   const [current, setCurrent] = useState<Item | null>(null);
-  const [data, setData] = useState<ArrayBuffer | null>(null);
+  const [data, setData] = useState<Source | null>(null);
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -85,10 +112,14 @@ export default function CatalogueViewer({ items }: { items: Item[] }) {
     setMessage("");
     setData(null);
     try {
-      const res = await fetch(u(item.file));
-      if (!res.ok) throw new Error("missing");
-      const raw = await res.arrayBuffer();
-      setData(item.locked ? await decrypt(raw, password) : raw);
+      if (item.locked) {
+        const raw = await download(u(item.file), setMessage);
+        setMessage("Unlocking…");
+        setData({ data: await decrypt(raw, password) });
+        setMessage("");
+      } else {
+        setData({ url: u(item.file) });
+      }
       setCurrent(item);
     } catch (e) {
       setMessage((e as Error).name === "OperationError" ? "That password is not correct." : "The catalogue could not be loaded. Please try again.");
@@ -116,8 +147,8 @@ export default function CatalogueViewer({ items }: { items: Item[] }) {
           </button>
         ))}
       </div>
-      <p className="mt-3 text-sm font-medium" role="alert">{busy ? "Opening…" : message}</p>
-      {data && <Pages data={data} />}
+      <p className="mt-3 text-sm font-medium" role="alert">{message || (busy ? "Opening…" : "")}</p>
+      {data && <Pages key={current?.file} source={data} />}
     </div>
   );
 }
