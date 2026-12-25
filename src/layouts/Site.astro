@@ -36,6 +36,7 @@ const columns = [
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(u("/sportswear.webp"), Astro.site).href} />
     <script is:inline type="application/ld+json" set:html={graph(Astro.site!, canonical, fullTitle, description)} />
+    <meta name="business-profile-verification" content="16jEFE6rL028rVSktO4D7h-QzcSN413FyFpGbdaYRIU">
   </head>
   <body>
     <HeaderBar client:load pathname={Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "").replace(/(.)\/$/, "$1")} />
