@@ -194,7 +194,7 @@ export function GearDesigner({ kind, products, whatsapp, responseTime }: { kind:
               Request a quote for this design
             </button>
           </div>
-          <p className="mt-2 text-center text-xs text-subtle">Minimum order 50 pieces · sample $100 · final artwork confirmed before production.</p>
+          <p className="mt-2 text-center text-xs text-subtle">Minimum order 20 pieces · sample $50 · final artwork confirmed before production.</p>
         </div>
       </div>
 
@@ -215,7 +215,7 @@ export function GearDesigner({ kind, products, whatsapp, responseTime }: { kind:
             <QuoteForm
               products={products}
               initialProduct={kind === "gloves" ? "custom-goalkeeper-gloves" : "custom-match-football"}
-              initialQty={50}
+              initialQty={20}
               whatsapp={whatsapp}
               responseTime={responseTime}
               source="DESIGN_STUDIO"
