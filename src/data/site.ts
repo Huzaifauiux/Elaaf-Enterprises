@@ -84,11 +84,11 @@ export const why = [
 export const faqs = [
   [
     "What is the minimum order?",
-    "50 pieces per design. You can mix sizes, names and numbers within it."
+    "20 pieces per design. You can mix sizes, names and numbers within it."
   ],
   [
     "Can I get a sample first?",
-    "Yes. One sample costs $100."
+    "Yes. One sample costs $50."
   ],
   [
     "Can you use my brand?",
