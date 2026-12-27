@@ -9,8 +9,8 @@ export const site = {
   "whatsapp": "923086087873",
   "address": "Daska Road, Miani Dakwala, Sialkot, Pakistan",
   "logo": "/logo.png",
-  "moq": 50,
-  "sample": 100
+  "moq": 20,
+  "sample": 50
 };
 export const categories = [
   {
