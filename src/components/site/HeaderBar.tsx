@@ -33,7 +33,7 @@ export default function HeaderBar({ pathname }: { pathname: string }) {
             <Link href="/quote" className="hidden h-10 items-center gap-1.5 rounded-[var(--radius-control)] bg-accent px-4 text-sm font-semibold text-accent-ink transition-colors hover:bg-accent-hover sm:inline-flex">
               Request Quote <ArrowUpRight className="h-4 w-4" aria-hidden />
             </Link>
-            <MobileMenu categories={cats} nav={nav} brandName={site.name} whatsapp={site.whatsapp} email={site.email} phone={site.phone} />
+            <MobileMenu categories={cats} nav={nav} brandName={site.name} whatsapp={site.whatsapp} email={`${site.email},${site.salesEmail}`} phone={site.phone} />
           </div>
         </div>
       </header>
