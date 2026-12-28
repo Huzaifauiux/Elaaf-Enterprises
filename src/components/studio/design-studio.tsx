@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ImageUp, RotateCcw, Trash2, X } from "lucide-react";
 import { PATTERNS, PRESETS, renderJersey, syncCanvasFont, CANVAS_W, CANVAS_H, type JerseyDesign, type Pattern } from "@/lib/jersey/design";
+import { onBrandLogo } from "@/lib/brand";
 import { QuoteForm } from "@/components/forms/quote-form";
 import { track } from "@/lib/analytics/client";
 import { cn } from "@/lib/utils";
@@ -52,7 +53,7 @@ function KitDesigner({
     setUse3d(supports3d());
     document.fonts?.ready.then(() => {
       syncCanvasFont();
-      setCanvas(document.createElement("canvas"));
+      onBrandLogo(() => setCanvas(document.createElement("canvas")));
     });
   }, []);
 
