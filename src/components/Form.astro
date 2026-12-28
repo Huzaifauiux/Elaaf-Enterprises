@@ -4,7 +4,7 @@ interface Props { quote?: boolean }
 const { quote } = Astro.props;
 const field = "mt-1.5 w-full rounded-[var(--radius-control)] border hairline bg-white px-3 py-3 text-[16px] text-[#111214]";
 ---
-<form id="enquiry" data-email={site.email} data-wa={site.whatsapp} class="grid gap-4 sm:grid-cols-2">
+<form id="enquiry" data-email={`${site.email},${site.salesEmail}`} data-wa={site.whatsapp} class="grid gap-4 sm:grid-cols-2">
   <label class="text-sm font-medium">Name<input class={field} name="Name" required autocomplete="name" /></label>
   <label class="text-sm font-medium">Email<input class={field} name="Email" type="email" required autocomplete="email" /></label>
   <label class="text-sm font-medium">Company or club<input class={field} name="Company" autocomplete="organization" /></label>
@@ -17,6 +17,15 @@ const field = "mt-1.5 w-full rounded-[var(--radius-control)] border hairline bg-
     <button class="btn border hairline" value="email">Send by email</button>
   </div>
   <p class="text-xs text-muted sm:col-span-2">This opens WhatsApp or your email app with your message filled in. Nothing is sent until you press send there.</p>
+  <div id="email-options" class="hidden text-sm sm:col-span-2" aria-live="polite">
+    <p class="font-semibold">Choose how to send your email:</p>
+    <div class="mt-3 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <a data-mail="gmail" class="btn border hairline" target="_blank" rel="noopener">Gmail</a>
+      <a data-mail="outlook" class="btn border hairline" target="_blank" rel="noopener">Outlook</a>
+      <a data-mail="app" class="btn border hairline">Email app</a>
+      <button data-mail="copy" type="button" class="btn border hairline">Copy message</button>
+    </div>
+  </div>
 </form>
 <script>
   const form = document.getElementById("enquiry") as HTMLFormElement;
@@ -27,8 +36,27 @@ const field = "mt-1.5 w-full rounded-[var(--radius-control)] border hairline bg-
     e.preventDefault();
     const text = [...new FormData(form)].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n");
     const via = (e.submitter as HTMLButtonElement | null)?.value;
-    location.href = via === "email"
-      ? `mailto:${form.dataset.email}?subject=${encodeURIComponent("Website enquiry")}&body=${encodeURIComponent(text)}`
-      : `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`;
+    if (via !== "email") {
+      location.href = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`;
+      return;
+    }
+    const to = form.dataset.email!;
+    const su = encodeURIComponent("Website enquiry");
+    const body = encodeURIComponent(text);
+    const link = (name: string) => form.querySelector<HTMLAnchorElement>(`[data-mail="${name}"]`)!;
+    link("gmail").href = `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${su}&body=${body}`;
+    link("outlook").href = `https://outlook.live.com/mail/0/deeplink/compose?to=${to}&subject=${su}&body=${body}`;
+    link("app").href = `mailto:${to}?subject=${su}&body=${body}`;
+    const copy = form.querySelector<HTMLButtonElement>('[data-mail="copy"]')!;
+    copy.textContent = "Copy message";
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(`To: ${to}\nSubject: Website enquiry\n\n${text}`);
+        copy.textContent = "Copied";
+      } catch {
+        copy.textContent = "Could not copy";
+      }
+    };
+    form.querySelector("#email-options")!.classList.remove("hidden");
   });
 </script>
