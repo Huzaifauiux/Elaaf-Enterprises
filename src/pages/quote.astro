@@ -9,7 +9,7 @@ import { site } from "@/data/site";
   <section class="py-12 lg:py-20">
     <div class="container-x grid gap-10 lg:grid-cols-[1fr_1.6fr]">
       <dl class="space-y-6">
-        <div><dt class="label text-subtle">Email</dt><dd class="mt-1 font-semibold"><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        <div><dt class="label text-subtle">Email</dt><dd class="mt-1 font-semibold"><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={`mailto:${site.salesEmail}`}>{site.salesEmail}</a></dd></div>
         <div><dt class="label text-subtle">WhatsApp and phone</dt><dd class="mt-1 font-semibold"><a href={`https://wa.me/${site.whatsapp}`}>{site.phone}</a></dd></div>
         <div><dt class="label text-subtle">Factory and office</dt><dd class="mt-1 font-semibold">{site.address}</dd></div>
       </dl>
