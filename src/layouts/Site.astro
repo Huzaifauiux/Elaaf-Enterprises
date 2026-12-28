@@ -55,6 +55,7 @@ const columns = [
           <ul class="mt-6 space-y-3 text-sm">
             <li><a href={`https://wa.me/${site.whatsapp}`} class="inline-flex items-center gap-2.5 text-white/80 hover:text-white"><MessageCircle className="h-4 w-4 text-[#25d366]" /> WhatsApp</a></li>
             <li><a href={`mailto:${site.email}`} class="inline-flex items-center gap-2.5 text-white/80 hover:text-white"><Mail className="h-4 w-4 text-accent" /> {site.email}</a></li>
+            <li><a href={`mailto:${site.salesEmail}`} class="inline-flex items-center gap-2.5 text-white/80 hover:text-white"><Mail className="h-4 w-4 text-accent" /> {site.salesEmail}</a></li>
             <li><a href={`tel:${site.phone.replace(/\s+/g, "")}`} class="inline-flex items-center gap-2.5 text-white/80 hover:text-white"><Phone className="h-4 w-4 text-accent" /> {site.phone}</a></li>
             <li class="flex items-start gap-2.5"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" /><span><span class="block text-xs text-white/40">Factory</span><span class="text-white/70">{site.address}</span></span></li>
           </ul>
