@@ -22,7 +22,8 @@ export function QuoteForm({ design }: { products?: unknown; initialProduct?: str
       )}
       <div className="flex flex-col gap-3 sm:flex-row">
         <a className="btn btn-red" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener">Send by WhatsApp</a>
-        <a className="btn border hairline" href={`mailto:${site.email}?subject=${encodeURIComponent("Design enquiry")}&body=${encodeURIComponent(text)}`}>Send by email</a>
+        <a className="btn border hairline" href={`mailto:${site.email},${site.salesEmail}?subject=${encodeURIComponent("Design enquiry")}&body=${encodeURIComponent(text)}`}>Send by email app</a>
+        <a className="btn border hairline" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${site.email},${site.salesEmail}&su=${encodeURIComponent("Design enquiry")}&body=${encodeURIComponent(text)}`} target="_blank" rel="noopener">Send by Gmail</a>
       </div>
     </div>
   );
