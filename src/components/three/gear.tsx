@@ -3,6 +3,7 @@
 import { useEffect, useMemo } from "react";
 import { RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
+import { drawBrandMark, onBrandLogo } from "@/lib/brand";
 
 /**
  * Procedural sports gear for the 3D scenes — no model files to download.
@@ -37,21 +38,13 @@ function logoTexture() {
   const c = document.createElement("canvas");
   c.width = c.height = 256;
   const ctx = c.getContext("2d")!;
-  ctx.translate(128, 112);
-  ctx.scale(1.25, 1.25);
-  ctx.translate(-60, -48);
-  ctx.fillStyle = "#111214";
-  ctx.fill(new Path2D("M6 92 L52 4 L98 92 H74 L52 48 L30 92 Z"));
-  ctx.fillStyle = "#95fa57";
-  ctx.fill(new Path2D("M22 78 C46 64 74 44 118 18 C96 40 70 60 40 80 Z"));
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = "#111214";
-  ctx.font = "800 italic 34px system-ui, sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText("ELAAF", 128, 222);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 8;
+  onBrandLogo((logo) => {
+    drawBrandMark(ctx, logo, 128, 128, 190);
+    t.needsUpdate = true;
+  });
   return t;
 }
 
@@ -172,18 +165,16 @@ function logoPlaneTexture() {
   c.height = 160;
   const ctx = c.getContext("2d")!;
   ctx.fillStyle = "#ffffff";
-  ctx.translate(20, 22);
-  ctx.scale(1.2, 1.2);
-  ctx.fill(new Path2D("M6 92 L52 4 L98 92 H74 L52 48 L30 92 Z"));
-  ctx.fillStyle = "#95fa57";
-  ctx.fill(new Path2D("M22 78 C46 64 74 44 118 18 C96 40 70 60 40 80 Z"));
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "800 italic 72px system-ui, sans-serif";
-  ctx.fillText("ELAAF", 172, 112);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 8;
+  onBrandLogo((logo) => {
+    drawBrandMark(ctx, logo, 130, 80, 130);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 italic 68px system-ui, sans-serif";
+    ctx.fillText("ELAAF", 224, 104);
+    t.needsUpdate = true;
+  });
   return t;
 }
 

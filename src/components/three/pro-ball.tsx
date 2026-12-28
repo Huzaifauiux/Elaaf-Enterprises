@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
+import { drawBrandMark, onBrandLogo } from "@/lib/brand";
 
 /**
  * Photoreal match ball in one small shader (fast to compile on every GPU):
@@ -27,21 +28,13 @@ function logoTexture() {
   const c = document.createElement("canvas");
   c.width = c.height = 256;
   const ctx = c.getContext("2d")!;
-  ctx.translate(128, 104);
-  ctx.scale(1.15, 1.15);
-  ctx.translate(-60, -48);
-  ctx.fillStyle = "#111214";
-  ctx.fill(new Path2D("M6 92 L52 4 L98 92 H74 L52 48 L30 92 Z"));
-  ctx.fillStyle = "#95fa57";
-  ctx.fill(new Path2D("M22 78 C46 64 74 44 118 18 C96 40 70 60 40 80 Z"));
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = "#111214";
-  ctx.font = "800 italic 36px system-ui, sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText("ELAAF", 128, 214);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 8;
+  onBrandLogo((logo) => {
+    drawBrandMark(ctx, logo, 128, 128, 190);
+    t.needsUpdate = true;
+  });
   return t;
 }
 
