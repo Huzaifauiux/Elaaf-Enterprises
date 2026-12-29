@@ -488,9 +488,11 @@ body {
   to { opacity: 1; transform: none; }
 }
 
-/* #95fa57 is a light colour: dark lettering on lime fills, and a deeper green for
-   lime text on light backgrounds, so both stay readable. */
-.bg-accent, .btn-red, .hover\:bg-accent:hover, .hover\:bg-accent-hover:hover { color: #0b0c0e !important; }
+.bg-accent, .btn-red { color: #0b0c0e !important; }
+.btn:hover, .btn-red:hover, .hover\:bg-accent:hover, .hover\:bg-accent-hover:hover {
+  background-color: #95fa57 !important;
+  color: #ffffff !important;
+}
 .text-accent, .hover\:text-accent:hover { color: #2f7411; }
 .on-dark .text-accent, .on-dark.text-accent, .on-dark .hover\:text-accent:hover, .on-dark .group-hover\:text-accent { color: #95fa57; }
 :focus-visible { outline-color: #2f7411; }
