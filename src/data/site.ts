@@ -10,11 +10,10 @@ export const site = {
   "whatsapp": "923086087873",
   "address": "Daska Road, Miani Dakwala, Sialkot, Pakistan",
   "logo": "/logo.png",
-  // Replace each link with the company's own page.
   "social": {
-    "instagram": "https://www.instagram.com/",
-    "facebook": "https://www.facebook.com/",
-    "linkedin": "https://www.linkedin.com/"
+    "facebook": "https://www.facebook.com/people/Elaaf-Enterprises/61579514488790/",
+    "instagram": "https://www.instagram.com/elaaf_enterprises/",
+    "linkedin": "https://www.linkedin.com/company/elaaf-enterprises"
   },
   "moq": 20,
   "sample": 50
